@@ -1,5 +1,67 @@
 # solid-js
 
+## 2.0.7
+
+### Patch Changes
+
+- 7b675b6: `dynamic` no longer throws in dev mode when its source resolves to a frozen or non-extensible component function. The `$DEVCOMP` brand is now skipped for such a function in the reactive path, as it already was for `{ static: true }` and `createComponent`.
+- 2e15576: A component retried under a `<Loading>` boundary keeps its chained async `createProjection` stores alive: the pass that joins a pending projection slot now owns the instance's disposal, so the shared projections settle and `renderToStream` ends with the resolved content instead of hanging after the fallback (#5602).
+- 21b3c46: Server projection and derived store drafts no longer drop the rows after the insertion point when `splice` receives an explicit `undefined` delete count. Like `Array.prototype.splice`, only a call that omits the delete count removes the rest of the array, and the generated patches match the edit.
+- 9f98d75: Hydration no longer walks the owner chain on every check. Since 2.0.0-rc.20 each hydrated node searched all its ancestors for an error boundary showing its server fallback; it now does so only once a page has one. Deep trees hydrate with less script.
+- 7aaf2da: Server `lazy()` renders nothing when its loaded module lacks the `default` (or named) export, as on the client, instead of re-throwing `NotReadyError` until `<Loading>` discovery gives up after 10,001 passes
+- c1a54a6: On the server, function-form `createSignal` and `createOptimistic` now honor the `transparent` and `id` options like `createMemo`. They took a child hydration id slot the client does not, so every later `createUniqueId()` and hydration key in the subtree differed between server and client.
+- b58aa5c: `createTrackedEffect` and `onSettled` no longer take a hydration id, on the client or the server. They are leaves the server never runs and that serialize nothing, so a primitive can call them after an `isServer` early return without shifting later hydration ids. Signals created inside a tracked-effect body are left out of deferred hydration's signal naming. Hydration keys after these calls shift by one slot on both sides.
+- Updated dependencies [16fa309]
+- Updated dependencies [6553ab7]
+- Updated dependencies [b2ed9fd]
+- Updated dependencies [017ac72]
+- Updated dependencies [ecc348e]
+- Updated dependencies [a878b8d]
+- Updated dependencies [ec97192]
+- Updated dependencies [98cf0d2]
+- Updated dependencies [10d7538]
+- Updated dependencies [e024e16]
+- Updated dependencies [5346819]
+- Updated dependencies [1a776b8]
+- Updated dependencies [717bd80]
+- Updated dependencies [463e74e]
+- Updated dependencies [3a0dcbf]
+- Updated dependencies [056a1d8]
+- Updated dependencies [edc8f0c]
+- Updated dependencies [3f71998]
+- Updated dependencies [fad4151]
+- Updated dependencies [127f6d8]
+- Updated dependencies [342eba0]
+- Updated dependencies [4f080ec]
+- Updated dependencies [27da372]
+- Updated dependencies [278e2f9]
+- Updated dependencies [4e7ab53]
+- Updated dependencies [4a36957]
+- Updated dependencies [12369f2]
+- Updated dependencies [ec97192]
+- Updated dependencies [6c92954]
+- Updated dependencies [da4c99a]
+- Updated dependencies [889e768]
+- Updated dependencies [b894f3b]
+- Updated dependencies [cf25d12]
+- Updated dependencies [e657e47]
+- Updated dependencies [e5d97ba]
+- Updated dependencies [ffca28f]
+- Updated dependencies [be3c7da]
+- Updated dependencies [a54dbe1]
+- Updated dependencies [5387ef4]
+- Updated dependencies [ecc348e]
+- Updated dependencies [a362d58]
+- Updated dependencies [e69263d]
+- Updated dependencies [e918d6d]
+- Updated dependencies [9affe81]
+- Updated dependencies [ebf96ff]
+- Updated dependencies [ca37537]
+- Updated dependencies [3ac4e7b]
+- Updated dependencies [b61eb18]
+- Updated dependencies [b58aa5c]
+  - @solidjs/signals@2.0.7
+
 ## 2.0.6
 
 ### Patch Changes
